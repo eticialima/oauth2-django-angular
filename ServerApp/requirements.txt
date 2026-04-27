@@ -1,0 +1,6 @@
+Django
+django-cors-headers
+django-requestlogs
+djangorestframework
+pillow 
+requests

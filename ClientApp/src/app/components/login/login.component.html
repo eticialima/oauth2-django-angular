@@ -1,0 +1,19 @@
+<div class="login-container">
+  <div class="login-card">
+    <img src="/assets/logo/d-logo1.png" alt="Logo" class="logo">
+    <h2>Login</h2>
+    <p>Faça login usando o Server Authentication (ServerAuth)</p>
+    
+    <div *ngIf="error" class="alert alert-danger">
+      {{ error }}
+    </div>
+    
+    <button 
+      (click)="loginWithServerAuth()" 
+      [disabled]="loading"
+      class="login-button serverauth-button">
+      <span *ngIf="loading">Carregando...</span>
+      <span *ngIf="!loading">Login com ServerAuth</span>
+    </button>
+  </div>
+</div>

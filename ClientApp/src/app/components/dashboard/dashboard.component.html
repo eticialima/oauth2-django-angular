@@ -1,0 +1,111 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>Dashboard</h1>
+    <button class="logout-button" (click)="logout()">Logout</button>
+  </header>
+  
+  <div class="dashboard-content">
+    <div *ngIf="loading" class="loading">
+      <div class="spinner"></div>
+      <p class="loading-text">{{ loading_text }}</p>
+    </div>
+    
+    <div *ngIf="error" class="alert alert-danger">
+      {{ error }}
+    </div>
+    
+    <div *ngIf="userInfo && !loading" class="user-info">
+      <div class="card">
+        <h2>Informações do Usuário</h2>
+        <div class="info-item">
+          <strong>Nome:</strong> {{ userInfo?.user?.first_name }} {{ userInfo?.user?.last_name }}
+        </div>
+        <div class="info-item">
+          <strong>Username:</strong> {{ userInfo?.user?.username }}
+        </div>
+        <div class="info-item">
+          <strong>Email:</strong> {{ userInfo?.user?.email }}
+        </div>
+      </div>
+      
+      <div class="card">
+        <h2>Grupos</h2>
+        <div *ngIf="userInfo?.user?.groups && userInfo?.user?.groups.length > 0" class="groups-list">
+          <div *ngFor="let group of userInfo?.user?.groups" class="group-item">
+            <span class="group-name">{{ group }}</span> 
+          </div>
+        </div>
+        <div *ngIf="!userInfo?.user?.groups || userInfo?.user?.groups.length === 0" class="no-data">
+          Nenhum papel atribuído.
+        </div>
+      </div>
+      
+      <div class="card">
+        <h2>Aplicações</h2>
+        <div *ngIf="userInfo.applications && userInfo.applications.length > 0" class="apps-list">
+          <div *ngFor="let app of userInfo.applications" class="app-item">
+            <span class="app-name">{{ app.name }}</span>
+            <span class="app-description">{{ app.description }}</span>
+          </div>
+        </div>
+        <div *ngIf="!userInfo.applications || userInfo.applications.length === 0" class="no-data">
+          Nenhuma aplicação disponível.
+        </div>
+      </div>
+
+      <!-- Card de Debug do Token -->
+      <div class="card token-debug" *ngIf="userInfo.token_debug">
+        <h2>Debug do Token</h2>
+        <div class="info-item">
+          <strong>Token Access:</strong> 
+          <span>
+            {{ userInfo.token_debug.access_token }}
+          </span>
+        </div>
+        <div class="info-item">
+          <strong>Token Refresh:</strong> 
+          <span>
+            {{ userInfo.token_debug.refresh_token }}
+          </span>
+        </div>
+        <div class="info-item">
+          <strong>Token Expirado:</strong> 
+          <span [class.text-danger]="userInfo.token_debug.token_expired"
+                [class.text-success]="!userInfo.token_debug.token_expired">
+            {{ userInfo.token_debug.token_expired ? 'Sim' : 'Não' }}
+          </span>
+        </div>
+        <div class="info-item">
+          <strong>Token Renovado:</strong>
+          <span [class.text-success]="userInfo.token_debug.token_refreshed"
+                [class.text-danger]="!userInfo.token_debug.token_refreshed">
+            {{ userInfo.token_debug.token_refreshed ? 'Sim' : 'Não' }}
+          </span>
+        </div>
+        <div class="info-item">
+          <strong>Expira em:</strong>
+          <span [class.text-danger]="userInfo.token_debug.time_until_expiry < 60"
+                [class.text-warning]="userInfo.token_debug.time_until_expiry < 300 && userInfo.token_debug.time_until_expiry >= 60"
+                [class.text-success]="userInfo.token_debug.time_until_expiry >= 300">
+            {{ userInfo.token_debug.time_until_expiry | number:'1.0-0' }} segundos
+          </span>
+        </div>
+        <div class="info-item">
+          <strong>Data de Expiração: </strong> {{ userInfo.token_debug.token_expires | date:'dd/MM/yyyy HH:mm:ss' }}
+        </div>
+      </div>  
+      
+      <div class="card">
+        <h2>Permissões</h2>
+        <div *ngIf="userInfo?.user?.permissions && userInfo?.user?.permissions.length > 0" class="permissions-list">
+          <div *ngFor="let permission of userInfo?.user?.permissions" class="permission-item">
+            {{ permission }}
+          </div>
+        </div>
+        <div *ngIf="!userInfo?.user?.permissions || userInfo?.user?.permissions.length === 0" class="no-data">
+          Nenhuma permissão específica.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

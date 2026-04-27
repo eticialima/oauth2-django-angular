@@ -1,0 +1,17 @@
+<div class="callback-container">
+  <div class="callback-card">
+    <h2>Processando Autenticação</h2>
+    
+    <div *ngIf="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Processando sua autenticação...</p>
+    </div>
+    
+    <div *ngIf="error" class="alert alert-danger">
+      {{ error }}
+      <div class="mt-3">
+        <button class="btn btn-primary" routerLink="/login">Voltar para Login</button>
+      </div>
+    </div>
+  </div>
+</div>

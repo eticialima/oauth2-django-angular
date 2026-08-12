@@ -4,23 +4,41 @@ import { Observable, BehaviorSubject } from 'rxjs';
 import { tap, map } from 'rxjs/operators';
 import { Router } from '@angular/router';
 
-interface TokenResponse {
+export interface TokenResponse {
   access_token: string;
   token_type: string;
   expires_in: number;
   refresh_token: string;
 }
 
-interface UserInfoResponse {
-  user: {
-    id: number;
-    username: string;
-    email: string;
-    first_name: string;
-    last_name: string;
-  };
-  roles: any[];
-  applications: any[];
+export interface UserRole {
+  id: number;
+  name: string;
+  description: string;
+}
+
+export interface Application {
+  id: number;
+  name: string;
+  client_id: string;
+  description?: string;
+  group?: string | null;
+}
+
+export interface UserInfo {
+  id: number;
+  username: string;
+  email: string;
+  first_name: string;
+  last_name: string;
+  groups?: string[];
+  permissions?: string[];
+}
+
+export interface UserInfoResponse {
+  user: UserInfo;
+  roles: UserRole[];
+  applications: Application[];
   token_debug?: {
     access_token: string;
     refresh_token: string;
@@ -86,29 +104,6 @@ export class AuthService {
       );
   }
 
-   /**
-   * Login direto com username e password
-   */
-   public loginWithCredentials(username: string, password: string): Observable<TokenResponse> {
-    return this.http.post<TokenResponse>(`${this.apiUrl}/oauth/token-exchange/`, { username, password })
-      .pipe(
-        tap(response => {
-          this.setToken(response);
-          this.getUserInfo().subscribe({
-            next: (userInfo) => {
-              this.setUserInfo(userInfo);
-              this.isAuthenticatedSubject.next(true);
-            },
-            error: (error) => {
-              console.error('Erro ao obter informações do usuário:', error);
-              this.clearSession();
-              this.isAuthenticatedSubject.next(false);
-            }
-          });
-        })
-      );
-  }
-
   /**
    * Obtém informações do usuário autenticado
    */
@@ -156,7 +151,7 @@ export class AuthService {
   /**
    * Obtém informações do usuário armazenadas localmente
    */
-  public getStoredUserInfo(): any {
+  public getStoredUserInfo(): UserInfoResponse | null {
     const userInfo = localStorage.getItem(this.userInfoKey);
     return userInfo ? JSON.parse(userInfo) : null;
   }
@@ -168,7 +163,7 @@ export class AuthService {
     const userInfo = this.getStoredUserInfo();
     if (!userInfo || !userInfo.roles) return false;
 
-    return userInfo.roles.some((role: any) => role.name === roleName);
+    return userInfo.roles.some((role: UserRole) => role.name === roleName);
   }
 
   /**
@@ -178,7 +173,7 @@ export class AuthService {
     const userInfo = this.getStoredUserInfo();
     if (!userInfo || !userInfo.applications) return false;
 
-    return userInfo.applications.some((app: any) => app.client_id === clientId);
+    return userInfo.applications.some((app: Application) => app.client_id === clientId);
   }
 
   // Métodos privados

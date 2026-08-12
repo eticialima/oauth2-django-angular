@@ -18,7 +18,7 @@ export class AuthInterceptorService implements HttpInterceptor {
       // Clona a requisição e adiciona o token no header
       request = request.clone({
         setHeaders: {
-          Authorization: `Token ${token}`
+          Authorization: `Bearer ${token}`
         }
       });
     }

@@ -1,0 +1,1 @@
+docker exec -it serveroauth python manage.py $@ 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AuthService } from '../../services/auth.service';
+import { AuthService, UserInfoResponse } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 
@@ -9,9 +9,8 @@ import { HttpErrorResponse } from '@angular/common/http';
   styleUrls: ['./dashboard.component.scss']
 })
 export class DashboardComponent implements OnInit {
-  userInfo: any = null;
+  userInfo: UserInfoResponse | null = null;
   loading = true;
-  loading_text = '';
   error = '';
 
   constructor(
@@ -24,13 +23,8 @@ export class DashboardComponent implements OnInit {
     this.loadUserInfo();
   }
 
-  setLoadingText(text: string) {
-    this.loading_text = text;
-  }
-
   loadUserInfo(): void {
     this.loading = true;
-    this.setLoadingText('Carregando informações do usuário...');
   
     // Primeiro tenta obter informações armazenadas localmente
     this.userInfo = this.authService.getStoredUserInfo();
@@ -57,7 +51,6 @@ export class DashboardComponent implements OnInit {
 
   logout(): void {
     this.loading = true;
-    this.setLoadingText('Finalizando sessão...');
 
     this.authService.logout().subscribe({
       next: () => {

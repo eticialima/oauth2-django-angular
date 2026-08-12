@@ -7,7 +7,7 @@
   <div class="dashboard-content">
     <div *ngIf="loading" class="loading">
       <div class="spinner"></div>
-      <p class="loading-text">{{ loading_text }}</p>
+      <p class="loading-text">Loading...</p>
     </div>
     
     <div *ngIf="error" class="alert alert-danger">
@@ -16,32 +16,32 @@
     
     <div *ngIf="userInfo && !loading" class="user-info">
       <div class="card">
-        <h2>Informações do Usuário</h2>
+        <h2>User Information</h2>
         <div class="info-item">
-          <strong>Nome:</strong> {{ userInfo?.user?.first_name }} {{ userInfo?.user?.last_name }}
+          <strong>Nome:</strong> {{ userInfo.user.first_name }} {{ userInfo.user.last_name }}
         </div>
         <div class="info-item">
-          <strong>Username:</strong> {{ userInfo?.user?.username }}
+          <strong>Username:</strong> {{ userInfo.user.username }}
         </div>
         <div class="info-item">
-          <strong>Email:</strong> {{ userInfo?.user?.email }}
+          <strong>Email:</strong> {{ userInfo.user.email }}
         </div>
       </div>
       
       <div class="card">
-        <h2>Grupos</h2>
-        <div *ngIf="userInfo?.user?.groups && userInfo?.user?.groups.length > 0" class="groups-list">
-          <div *ngFor="let group of userInfo?.user?.groups" class="group-item">
+        <h2>Groups</h2>
+        <div *ngIf="userInfo.user.groups && userInfo.user.groups.length > 0" class="groups-list">
+          <div *ngFor="let group of userInfo.user.groups" class="group-item">
             <span class="group-name">{{ group }}</span> 
           </div>
         </div>
-        <div *ngIf="!userInfo?.user?.groups || userInfo?.user?.groups.length === 0" class="no-data">
-          Nenhum papel atribuído.
+        <div *ngIf="!userInfo.user.groups || userInfo.user.groups.length === 0" class="no-data">
+          No groups assigned.
         </div>
       </div>
       
       <div class="card">
-        <h2>Aplicações</h2>
+        <h2>Applications</h2>
         <div *ngIf="userInfo.applications && userInfo.applications.length > 0" class="apps-list">
           <div *ngFor="let app of userInfo.applications" class="app-item">
             <span class="app-name">{{ app.name }}</span>
@@ -49,13 +49,13 @@
           </div>
         </div>
         <div *ngIf="!userInfo.applications || userInfo.applications.length === 0" class="no-data">
-          Nenhuma aplicação disponível.
+          No applications available.
         </div>
       </div>
 
       <!-- Card de Debug do Token -->
       <div class="card token-debug" *ngIf="userInfo.token_debug">
-        <h2>Debug do Token</h2>
+        <h2>Token Debug</h2>
         <div class="info-item">
           <strong>Token Access:</strong> 
           <span>
@@ -72,7 +72,7 @@
           <strong>Token Expirado:</strong> 
           <span [class.text-danger]="userInfo.token_debug.token_expired"
                 [class.text-success]="!userInfo.token_debug.token_expired">
-            {{ userInfo.token_debug.token_expired ? 'Sim' : 'Não' }}
+            {{ userInfo.token_debug.token_expired ? 'Yes' : 'No' }}
           </span>
         </div>
         <div class="info-item">
@@ -96,14 +96,14 @@
       </div>  
       
       <div class="card">
-        <h2>Permissões</h2>
-        <div *ngIf="userInfo?.user?.permissions && userInfo?.user?.permissions.length > 0" class="permissions-list">
-          <div *ngFor="let permission of userInfo?.user?.permissions" class="permission-item">
+        <h2>Permissions</h2>
+        <div *ngIf="userInfo.user.permissions && userInfo.user.permissions.length > 0" class="permissions-list">
+          <div *ngFor="let permission of userInfo.user.permissions" class="permission-item">
             {{ permission }}
           </div>
         </div>
-        <div *ngIf="!userInfo?.user?.permissions || userInfo?.user?.permissions.length === 0" class="no-data">
-          Nenhuma permissão específica.
+        <div *ngIf="!userInfo.user.permissions || userInfo.user.permissions.length === 0" class="no-data">
+          No specific permissions.
         </div>
       </div>
     </div>

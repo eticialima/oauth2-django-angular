@@ -172,9 +172,7 @@ CORS_ALLOW_ALL_ORIGINS = True  # Em produção, definir origens específicas
 CORS_ALLOW_CREDENTIALS = True
 
 # Configurações do cliente OAuth2
-# OAUTH_SERVER_URL = os.environ.get('OAUTH_SERVER_URL')
-# Configurações do OAuth
-OAUTH_SERVER_URL = 'http://127.0.0.1:8000'
-CLIENT_ID='app-client-be2d0626'
-CLIENT_SECRET='pbkdf2_sha256$870000$k91YO6Aw29onB0sHSosYus$qeFyfmWVCwquS7oy82jjziO/9JQTn8u08udF5SJZRg4='
-REDIRECT_URI='http://localhost:4200/oauth/callback'
+OAUTH_SERVER_URL = os.environ.get('OAUTH_SERVER_URL', 'http://127.0.0.1:9004')
+CLIENT_ID = os.environ.get('CLIENT_ID', 'app-client-local')
+CLIENT_SECRET = os.environ.get('CLIENT_SECRET', 'local-secret')
+REDIRECT_URI = os.environ.get('REDIRECT_URI', 'http://localhost:4200/oauth/callback')

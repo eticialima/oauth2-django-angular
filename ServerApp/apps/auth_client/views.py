@@ -29,8 +29,8 @@ def auth_url_view(request):
     
     print(params)
 
-    # Construir a URL de login
-    auth_url += '?' + '&'.join([f"{key}={value}" for key, value in params.items()])
+    # Construir a URL de login com querystring codificada
+    auth_url += '?' + urlencode(params)
     
     print("[AUTH_URL] URL de autenticação: ", auth_url)
 
